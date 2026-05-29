@@ -1,6 +1,6 @@
 import type { CardStatus, ProgressState } from '../types';
 
-const STORAGE_KEY = 'word-smart-progress';
+const STORAGE_KEY = 'word-smart-studio-progress-v1';
 
 export type ProgressSummary = {
   total: number;

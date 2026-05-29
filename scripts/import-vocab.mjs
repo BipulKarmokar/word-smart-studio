@@ -3,12 +3,23 @@ import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const CHAPTER_NAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9 _.-]*$/;
-const PNG_NAME_PATTERN = /^(\d+)\.png$/i;
+const PNG_NAME_PATTERN = /^(\d+)(?:\s*[,._ -].*)?\.png$/i;
 
 const sortNumericPngs = (a, b) => {
   const aOrder = Number(a.name.match(PNG_NAME_PATTERN)?.[1] ?? 0);
   const bOrder = Number(b.name.match(PNG_NAME_PATTERN)?.[1] ?? 0);
-  return aOrder - bOrder;
+  return aOrder - bOrder || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+};
+
+const slugForFile = (filename, order) => {
+  const withoutExtension = filename.replace(/\.png$/i, '');
+  const label = withoutExtension.replace(String(order), '').replace(/^[\s,._-]+/, '');
+  const slug = label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+  return slug || 'card';
 };
 
 export async function runImport({ sourceDir, projectRoot = process.cwd() }) {
@@ -33,27 +44,36 @@ export async function runImport({ sourceDir, projectRoot = process.cwd() }) {
     .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
 
   for (const chapter of chapters) {
+    const chapterName = chapter.name.toUpperCase();
     const sourceChapterDir = join(sourceDir, chapter.name);
-    const targetChapterDir = join(vocabRoot, chapter.name);
+    const targetChapterDir = join(vocabRoot, chapterName);
     const files = await readdir(sourceChapterDir, { withFileTypes: true });
     const pngs = files.filter((file) => file.isFile() && PNG_NAME_PATTERN.test(file.name)).sort(sortNumericPngs);
+    const orderCounts = new Map();
 
     await mkdir(targetChapterDir, { recursive: true });
-    chapterCounts[chapter.name] = pngs.length;
+    chapterCounts[chapterName] = pngs.length;
 
     for (const file of pngs) {
       const order = Number(file.name.match(PNG_NAME_PATTERN)[1]);
-      const filename = `${order}.png`;
-      const id = `${chapter.name}-${order}`;
+      orderCounts.set(order, (orderCounts.get(order) ?? 0) + 1);
+    }
+
+    for (const file of pngs) {
+      const order = Number(file.name.match(PNG_NAME_PATTERN)[1]);
+      const hasDuplicateOrder = (orderCounts.get(order) ?? 0) > 1;
+      const suffix = hasDuplicateOrder ? `-${slugForFile(file.name, order)}` : '';
+      const filename = `${order}${suffix}.png`;
+      const id = `${chapterName}-${order}${suffix}`;
 
       await copyFile(join(sourceChapterDir, file.name), join(targetChapterDir, filename));
 
       cards.push({
         id,
-        chapter: chapter.name,
+        chapter: chapterName,
         order,
         filename,
-        image: `/vocab/${chapter.name}/${filename}`,
+        image: `/vocab/${chapterName}/${filename}`,
       });
     }
 

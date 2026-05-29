@@ -25,7 +25,7 @@ describe('progress helpers', () => {
   });
 
   it('recovers from corrupted local storage data', () => {
-    localStorage.setItem('word-smart-progress', '{bad json');
+    localStorage.setItem('word-smart-studio-progress-v1', '{bad json');
 
     expect(readProgress()).toEqual({});
   });
