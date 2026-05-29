@@ -109,21 +109,14 @@ export default function App() {
       />
 
       <section className="study-workspace">
-        <header className="topbar">
-          <div>
-            <p className="eyebrow">{selectedChapter === 'all' ? 'All chapters' : `Chapter ${selectedChapter}`}</p>
-            <h2>{currentCard ? `${currentCard.chapter} ${currentCard.order}` : 'No match'}</h2>
-          </div>
-          <div className="topbar-actions">
-            <button type="button" onClick={resetProgress} title="Reset progress">
-              <RotateCcw size={18} aria-hidden="true" />
-            </button>
-          </div>
-        </header>
-
         <div className="study-grid">
           <div className="study-main">
-            <StudyCard card={currentCard} status={currentStatus} />
+            <div className="card-stack">
+              <button className="floating-reset" type="button" onClick={resetProgress} title="Reset progress">
+                <RotateCcw size={18} aria-hidden="true" />
+              </button>
+              <StudyCard card={currentCard} status={currentStatus} />
+            </div>
             <StudyControls
               disabled={!currentCard}
               currentStatus={currentStatus}
