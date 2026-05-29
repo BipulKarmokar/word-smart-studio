@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest",
+    "test:importer": "node --test test/import-vocab.node.mjs",
     "import:vocab": "node scripts/import-vocab.mjs",
     "download:drive": "node scripts/download-drive.mjs"
   },
