@@ -237,27 +237,6 @@ button:disabled {
   min-height: 0;
 }
 
-.card-stack {
-  position: relative;
-  min-width: 0;
-}
-
-.floating-reset {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 2;
-  display: inline-grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #d9d1c3;
-  border-radius: 8px;
-  background: rgba(255, 250, 242, 0.92);
-  color: #394548;
-  box-shadow: 0 8px 20px rgba(55, 45, 31, 0.08);
-}
-
 .study-card {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -301,6 +280,17 @@ button:disabled {
   font-size: 0.82rem;
   font-weight: 800;
   text-transform: capitalize;
+}
+
+.card-reset {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d9d1c3;
+  border-radius: 8px;
+  background: #fffaf2;
+  color: #394548;
 }
 
 .status-badge.known {
@@ -691,13 +681,6 @@ button:disabled {
 
   .study-workspace {
     gap: 12px;
-  }
-
-  .floating-reset {
-    top: 10px;
-    right: 10px;
-    width: 38px;
-    height: 38px;
   }
 
   .study-grid,

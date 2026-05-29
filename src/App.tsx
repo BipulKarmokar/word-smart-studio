@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { RotateCcw } from 'lucide-react';
 import { ProgressPanel } from './components/ProgressPanel';
 import { Sidebar } from './components/Sidebar';
 import { StudyCard } from './components/StudyCard';
@@ -111,12 +110,7 @@ export default function App() {
       <section className="study-workspace">
         <div className="study-grid">
           <div className="study-main">
-            <div className="card-stack">
-              <button className="floating-reset" type="button" onClick={resetProgress} title="Reset progress">
-                <RotateCcw size={18} aria-hidden="true" />
-              </button>
-              <StudyCard card={currentCard} status={currentStatus} />
-            </div>
+            <StudyCard card={currentCard} status={currentStatus} onResetProgress={resetProgress} />
             <StudyControls
               disabled={!currentCard}
               currentStatus={currentStatus}

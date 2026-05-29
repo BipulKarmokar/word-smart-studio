@@ -1,13 +1,14 @@
-import { ImageOff } from 'lucide-react';
+import { ImageOff, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import type { CardStatus, VocabCard } from '../types';
 
 type StudyCardProps = {
   card?: VocabCard;
   status: CardStatus;
+  onResetProgress: () => void;
 };
 
-export function StudyCard({ card, status }: StudyCardProps) {
+export function StudyCard({ card, status, onResetProgress }: StudyCardProps) {
   const [failedImage, setFailedImage] = useState<string | null>(null);
 
   if (!card) {
@@ -27,6 +28,9 @@ export function StudyCard({ card, status }: StudyCardProps) {
         <span>{card.chapter}</span>
         <strong>{card.order}</strong>
         <span className={`status-badge ${status}`}>{status}</span>
+        <button className="card-reset" type="button" onClick={onResetProgress} title="Reset progress">
+          <RotateCcw size={16} aria-hidden="true" />
+        </button>
       </div>
       <div className="image-stage">
         {hasFailed ? (
