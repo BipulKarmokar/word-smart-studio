@@ -4,6 +4,7 @@ import type { ChapterSummary } from '../lib/vocab';
 
 type SidebarProps = {
   chapters: ChapterSummary[];
+  wordTitles: string[];
   selectedChapter: string;
   statusFilter: StatusFilter;
   search: string;
@@ -32,6 +33,7 @@ const countForStatus = (summary: StatusCounts, status: CardStatus) => {
 
 export function Sidebar({
   chapters,
+  wordTitles,
   selectedChapter,
   statusFilter,
   search,
@@ -62,10 +64,16 @@ export function Sidebar({
         <input
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
-          placeholder="Search A 12"
+          placeholder="Search exact word"
           aria-label="Search cards"
+          list="word-search-options"
         />
       </label>
+      <datalist id="word-search-options">
+        {wordTitles.map((title) => (
+          <option key={title} value={title} />
+        ))}
+      </datalist>
 
       <div className="select-grid">
         <label className="select-field">

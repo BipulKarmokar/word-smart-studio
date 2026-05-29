@@ -24,6 +24,11 @@ const statusForCard = (card: VocabCard, progress: ProgressState): CardStatus =>
   progress[card.id]?.status ?? 'new';
 
 const normalize = (value: string) => value.trim().toLowerCase();
+const normalizeSearch = (value: string) =>
+  normalize(value)
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 export function sortCards(cards: VocabCard[]): VocabCard[] {
   return [...cards].sort((a, b) => {
@@ -54,9 +59,9 @@ export function groupCardsByChapter(cards: VocabCard[]): ChapterGroup[] {
 }
 
 export function filterCards(cards: VocabCard[], progress: ProgressState, options: FilterOptions): VocabCard[] {
-  const search = normalize(options.search);
+  const search = normalizeSearch(options.search);
 
-  return sortCards(cards).filter((card) => {
+  const filteredCards = sortCards(cards).filter((card) => {
     if (options.chapter !== 'all' && card.chapter !== options.chapter) {
       return false;
     }
@@ -69,7 +74,20 @@ export function filterCards(cards: VocabCard[], progress: ProgressState, options
       return true;
     }
 
-    const searchable = normalize(`${card.chapter} ${card.order} ${card.title} ${card.id} ${card.filename}`);
+    return true;
+  });
+
+  if (!search) {
+    return filteredCards;
+  }
+
+  const exactTitleMatches = filteredCards.filter((card) => normalizeSearch(card.title) === search);
+  if (exactTitleMatches.length) {
+    return exactTitleMatches;
+  }
+
+  return filteredCards.filter((card) => {
+    const searchable = normalizeSearch(`${card.chapter} ${card.order} ${card.title} ${card.id} ${card.filename}`);
     return searchable.includes(search);
   });
 }

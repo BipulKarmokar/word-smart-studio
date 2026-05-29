@@ -22,6 +22,7 @@ export default function App() {
     () => filterCards(allCards, progress, { chapter: selectedChapter, status: statusFilter, search }),
     [allCards, progress, search, selectedChapter, statusFilter],
   );
+  const wordTitles = useMemo(() => [...new Set(allCards.map((card) => card.title))].sort(), [allCards]);
   const chapters = useMemo(() => getChapterSummaries(allCards, progress), [allCards, progress]);
   const summary = useMemo(() => createProgressSummary(allCards.length, progress), [allCards.length, progress]);
   const currentIndex = Math.max(
@@ -98,6 +99,7 @@ export default function App() {
     <main className="app-shell">
       <Sidebar
         chapters={chapters}
+        wordTitles={wordTitles}
         selectedChapter={selectedChapter}
         statusFilter={statusFilter}
         search={search}

@@ -52,6 +52,21 @@ describe('vocab helpers', () => {
     ]);
   });
 
+  it('prefers exact word title matches over loose text matches', () => {
+    const similarCards: VocabCard[] = [
+      { id: 'A-2', chapter: 'A', order: 2, title: 'Abate', filename: '2.png', image: '/vocab/A/2.png' },
+      { id: 'A-3', chapter: 'A', order: 3, title: 'Abatement', filename: '3.png', image: '/vocab/A/3.png' },
+    ];
+
+    expect(filterCards(similarCards, {}, { chapter: 'all', status: 'all', search: 'abate' }).map((card) => card.id)).toEqual([
+      'A-2',
+    ]);
+    expect(filterCards(similarCards, {}, { chapter: 'all', status: 'all', search: 'abat' }).map((card) => card.id)).toEqual([
+      'A-2',
+      'A-3',
+    ]);
+  });
+
   it('summarizes chapter counts from progress', () => {
     const progress: ProgressState = {
       'A-1': { status: 'known', lastStudiedAt: '2026-05-29T00:00:00.000Z', studyCount: 1 },
