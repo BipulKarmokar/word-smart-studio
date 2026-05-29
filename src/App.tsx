@@ -5,6 +5,7 @@ import { StudyCard } from './components/StudyCard';
 import { StudyControls } from './components/StudyControls';
 import vocabData from './data/vocab-data.json';
 import { createProgressSummary, readProgress, updateCardProgress, writeProgress } from './lib/progress';
+import { readStudyViewState, writeStudyViewState } from './lib/studyViewState';
 import { filterCards, getChapterSummaries, sortCards } from './lib/vocab';
 import type { CardStatus, ProgressState, StatusFilter, VocabCard } from './types';
 
@@ -12,11 +13,22 @@ const cards = vocabData as VocabCard[];
 
 export default function App() {
   const allCards = useMemo(() => sortCards(cards), []);
-  const [selectedChapter, setSelectedChapter] = useState('all');
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const [initialViewState] = useState(() => readStudyViewState());
+  const [selectedChapter, setSelectedChapter] = useState(() => {
+    if (initialViewState.selectedChapter === 'all') {
+      return initialViewState.selectedChapter;
+    }
+
+    return allCards.some((card) => card.chapter === initialViewState.selectedChapter) ? initialViewState.selectedChapter : 'all';
+  });
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>(initialViewState.statusFilter);
   const [search, setSearch] = useState('');
   const [progress, setProgress] = useState<ProgressState>(() => readProgress());
-  const [activeCardId, setActiveCardId] = useState<string | undefined>(allCards[0]?.id);
+  const [activeCardId, setActiveCardId] = useState<string | undefined>(() =>
+    initialViewState.activeCardId && allCards.some((card) => card.id === initialViewState.activeCardId)
+      ? initialViewState.activeCardId
+      : allCards[0]?.id,
+  );
 
   const visibleCards = useMemo(
     () => filterCards(allCards, progress, { chapter: selectedChapter, status: statusFilter, search }),
@@ -42,6 +54,10 @@ export default function App() {
       setActiveCardId(visibleCards[0].id);
     }
   }, [activeCardId, visibleCards]);
+
+  useEffect(() => {
+    writeStudyViewState({ selectedChapter, statusFilter, activeCardId });
+  }, [activeCardId, selectedChapter, statusFilter]);
 
   const persistProgress = (nextProgress: ProgressState) => {
     setProgress(nextProgress);
