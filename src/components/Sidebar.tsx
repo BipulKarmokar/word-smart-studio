@@ -79,7 +79,6 @@ export function Sidebar({
     <aside className="sidebar">
       <div className="brand-block">
         <p className="eyebrow">Word Smart</p>
-        <h1>Studio</h1>
       </div>
 
       <div className="search-panel">

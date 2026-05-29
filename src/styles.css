@@ -121,16 +121,6 @@ button:disabled {
   padding: 20px;
 }
 
-.brand-block h1 {
-  margin: 0;
-  letter-spacing: 0;
-}
-
-.brand-block h1 {
-  font-size: 2.25rem;
-  line-height: 0.95;
-}
-
 .search-panel {
   position: relative;
   min-width: 0;
@@ -607,10 +597,6 @@ button:disabled {
     align-self: center;
   }
 
-  .brand-block h1 {
-    font-size: 1.8rem;
-  }
-
   .search-panel {
     align-self: center;
     justify-self: end;
@@ -723,20 +709,9 @@ button:disabled {
     gap: 10px;
   }
 
-  .brand-block {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
   .brand-block .eyebrow {
     margin: 0;
     font-size: 0.72rem;
-  }
-
-  .brand-block h1 {
-    font-size: 1.35rem;
   }
 
   .search-panel {
