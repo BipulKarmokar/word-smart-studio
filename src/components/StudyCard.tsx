@@ -29,9 +29,7 @@ export function StudyCard({ card, cards, activeId, progress, status, onCardSelec
   return (
     <section className="study-card">
       <div className="card-meta">
-        <span>{card.chapter}</span>
-        <strong>{card.order}</strong>
-        <label className="mobile-card-picker">
+        <label className="card-picker">
           <span>Card</span>
           <select value={activeId ?? ''} onChange={(event) => onCardSelect(event.target.value)}>
             {cards.map((cardOption) => {

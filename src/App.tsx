@@ -3,7 +3,6 @@ import { ProgressPanel } from './components/ProgressPanel';
 import { Sidebar } from './components/Sidebar';
 import { StudyCard } from './components/StudyCard';
 import { StudyControls } from './components/StudyControls';
-import { ThumbnailStrip } from './components/ThumbnailStrip';
 import vocabData from './data/vocab-data.json';
 import { createProgressSummary, readProgress, updateCardProgress, writeProgress } from './lib/progress';
 import { filterCards, getChapterSummaries, sortCards } from './lib/vocab';
@@ -133,7 +132,6 @@ export default function App() {
           <ProgressPanel summary={summary} visibleCount={visibleCards.length} />
         </div>
 
-        <ThumbnailStrip cards={visibleCards} activeId={currentCard?.id} progress={progress} onSelect={setActiveCardId} />
       </section>
     </main>
   );

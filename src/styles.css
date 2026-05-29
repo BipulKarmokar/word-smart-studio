@@ -153,10 +153,38 @@ button:disabled {
   color: #1e2428;
 }
 
-.mobile-select-grid,
-.mobile-select-field,
-.mobile-card-picker {
-  display: none;
+.select-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.select-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.select-field span {
+  color: #667476;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.select-field select,
+.card-picker select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 34px 0 11px;
+  border: 1px solid #d8d0c2;
+  border-radius: 8px;
+  background: #fffaf2;
+  color: #1e2428;
+  font: inherit;
+  font-weight: 700;
 }
 
 .filter-grid {
@@ -299,8 +327,19 @@ button:disabled {
   color: #394548;
 }
 
-.mobile-card-picker {
+.card-picker {
+  display: grid;
+  flex: 0 1 360px;
   min-width: 0;
+}
+
+.card-picker > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .status-badge.known {
@@ -534,6 +573,11 @@ button:disabled {
     align-self: center;
   }
 
+  .select-grid {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .filter-grid {
     grid-column: 1 / -1;
     display: flex;
@@ -655,38 +699,17 @@ button:disabled {
     min-height: 42px;
   }
 
-  .mobile-select-grid {
-    display: grid;
+  .select-grid {
     grid-template-columns: 1fr;
     gap: 8px;
   }
 
-  .mobile-select-field {
-    display: grid;
+  .select-field {
     gap: 5px;
-    min-width: 0;
-    overflow: hidden;
   }
 
-  .mobile-select-field span {
-    color: #667476;
-    font-size: 0.72rem;
-    font-weight: 800;
-    text-transform: uppercase;
-  }
-
-  .mobile-select-field select {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
+  .select-field select {
     min-height: 42px;
-    padding: 0 34px 0 11px;
-    border: 1px solid #d8d0c2;
-    border-radius: 8px;
-    background: #fffaf2;
-    color: #1e2428;
-    font: inherit;
-    font-weight: 700;
   }
 
   .filter-grid {
@@ -829,31 +852,14 @@ button:disabled {
     min-width: 40px;
   }
 
-  .mobile-card-picker {
-    display: grid;
+  .card-picker {
+    flex: none;
     min-width: 0;
   }
 
-  .mobile-card-picker > span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
-  .mobile-card-picker select {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
+  .card-picker select {
     min-height: 34px;
     padding: 0 30px 0 10px;
-    border: 1px solid #d8d0c2;
-    border-radius: 8px;
-    background: #fffaf2;
-    color: #1e2428;
-    font: inherit;
     font-weight: 800;
   }
 
