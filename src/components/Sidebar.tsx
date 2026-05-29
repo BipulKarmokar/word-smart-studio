@@ -1,4 +1,5 @@
 import { Search } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import type { CardStatus, StatusFilter } from '../types';
 import type { ChapterSummary } from '../lib/vocab';
 
@@ -31,6 +32,13 @@ const countForStatus = (summary: StatusCounts, status: CardStatus) => {
   return summary[status];
 };
 
+const normalizeSearch = (value: string) =>
+  value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\s+/g, ' ');
+
 export function Sidebar({
   chapters,
   wordTitles,
@@ -41,6 +49,7 @@ export function Sidebar({
   onStatusChange,
   onSearchChange,
 }: SidebarProps) {
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
   const totals = chapters.reduce(
     (acc, chapter) => ({
       total: acc.total + chapter.total,
@@ -51,6 +60,20 @@ export function Sidebar({
     }),
     { total: 0, known: 0, learning: 0, difficult: 0, fresh: 0 },
   );
+  const searchSuggestions = useMemo(() => {
+    const normalizedSearch = normalizeSearch(search);
+
+    if (!normalizedSearch) {
+      return [];
+    }
+
+    return wordTitles
+      .filter((title) => {
+        const normalizedTitle = normalizeSearch(title);
+        return normalizedTitle !== normalizedSearch && normalizedTitle.includes(normalizedSearch);
+      })
+      .slice(0, 5);
+  }, [search, wordTitles]);
 
   return (
     <aside className="sidebar">
@@ -59,21 +82,38 @@ export function Sidebar({
         <h1>Studio</h1>
       </div>
 
-      <label className="search-box">
-        <Search size={18} aria-hidden="true" />
-        <input
-          value={search}
-          onChange={(event) => onSearchChange(event.target.value)}
-          placeholder="Search exact word"
-          aria-label="Search cards"
-          list="word-search-options"
-        />
-      </label>
-      <datalist id="word-search-options">
-        {wordTitles.map((title) => (
-          <option key={title} value={title} />
-        ))}
-      </datalist>
+      <div className="search-panel">
+        <label className="search-box">
+          <Search size={18} aria-hidden="true" />
+          <input
+            value={search}
+            onBlur={() => setIsSearchFocused(false)}
+            onChange={(event) => onSearchChange(event.target.value)}
+            onFocus={() => setIsSearchFocused(true)}
+            placeholder="Search exact word"
+            aria-label="Search cards"
+            aria-autocomplete="list"
+            aria-expanded={isSearchFocused && searchSuggestions.length > 0}
+          />
+        </label>
+        {isSearchFocused && searchSuggestions.length > 0 ? (
+          <div className="search-suggestions" role="listbox">
+            {searchSuggestions.map((title) => (
+              <button
+                key={title}
+                type="button"
+                onMouseDown={(event) => {
+                  event.preventDefault();
+                  onSearchChange(title);
+                  setIsSearchFocused(false);
+                }}
+              >
+                {title}
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
 
       <div className="select-grid">
         <label className="select-field">

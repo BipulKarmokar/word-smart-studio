@@ -131,11 +131,17 @@ button:disabled {
   line-height: 0.95;
 }
 
+.search-panel {
+  position: relative;
+  min-width: 0;
+}
+
 .search-box {
   display: grid;
   grid-template-columns: 18px 1fr;
   align-items: center;
   gap: 10px;
+  width: 100%;
   min-height: 44px;
   padding: 0 12px;
   border: 1px solid #d8d0c2;
@@ -151,6 +157,42 @@ button:disabled {
   outline: 0;
   background: transparent;
   color: #1e2428;
+}
+
+.search-suggestions {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid #d8d0c2;
+  border-radius: 8px;
+  background: #fffdf9;
+  box-shadow: 0 16px 34px rgba(55, 45, 31, 0.14);
+}
+
+.search-suggestions button {
+  min-height: 38px;
+  border: 0;
+  border-bottom: 1px solid #eee5d8;
+  background: transparent;
+  color: #1e2428;
+  font: inherit;
+  font-weight: 750;
+  text-align: left;
+  padding: 0 12px;
+}
+
+.search-suggestions button:last-child {
+  border-bottom: 0;
+}
+
+.search-suggestions button:hover,
+.search-suggestions button:focus-visible {
+  background: #e8f2ef;
+  outline: 0;
 }
 
 .select-grid {
@@ -569,8 +611,10 @@ button:disabled {
     font-size: 1.8rem;
   }
 
-  .search-box {
+  .search-panel {
     align-self: center;
+    justify-self: end;
+    width: min(100%, 560px);
   }
 
   .select-grid {
@@ -693,6 +737,10 @@ button:disabled {
 
   .brand-block h1 {
     font-size: 1.35rem;
+  }
+
+  .search-panel {
+    width: 100%;
   }
 
   .search-box {
