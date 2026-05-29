@@ -4,6 +4,7 @@ export type VocabCard = {
   id: string;
   chapter: string;
   order: number;
+  title: string;
   filename: string;
   image: string;
 };

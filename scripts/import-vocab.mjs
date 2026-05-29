@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,14 +12,32 @@ const sortNumericPngs = (a, b) => {
 };
 
 const slugForFile = (filename, order) => {
-  const withoutExtension = filename.replace(/\.png$/i, '');
-  const label = withoutExtension.replace(String(order), '').replace(/^[\s,._-]+/, '');
+  const label = titleForFile(filename, order);
   const slug = label
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
   return slug || 'card';
+};
+
+const loadTitleOverrides = async (projectRoot) => {
+  try {
+    const raw = await readFile(join(projectRoot, 'src/data/vocab-title-overrides.json'), 'utf8');
+    return JSON.parse(raw);
+  } catch {
+    return {};
+  }
+};
+
+const titleForFile = (filename, order, chapterName, titleOverrides = {}) => {
+  const override = titleOverrides[`${chapterName}/${order}`];
+  if (override) {
+    return override;
+  }
+
+  const withoutExtension = filename.replace(/\.png$/i, '');
+  return withoutExtension.replace(new RegExp(`^\\s*${order}\\s*[,._-]?\\s*`), '').trim() || `${order}`;
 };
 
 export async function runImport({ sourceDir, projectRoot = process.cwd() }) {
@@ -33,6 +51,7 @@ export async function runImport({ sourceDir, projectRoot = process.cwd() }) {
   const cards = [];
   const chapterCounts = {};
   const warnings = [];
+  const titleOverrides = await loadTitleOverrides(projectRoot);
 
   await rm(vocabRoot, { recursive: true, force: true });
   await mkdir(vocabRoot, { recursive: true });
@@ -72,6 +91,7 @@ export async function runImport({ sourceDir, projectRoot = process.cwd() }) {
         id,
         chapter: chapterName,
         order,
+        title: titleForFile(file.name, order, chapterName, titleOverrides),
         filename,
         image: `/vocab/${chapterName}/${filename}`,
       });

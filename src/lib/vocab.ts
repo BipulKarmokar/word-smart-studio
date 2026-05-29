@@ -69,7 +69,7 @@ export function filterCards(cards: VocabCard[], progress: ProgressState, options
       return true;
     }
 
-    const searchable = normalize(`${card.chapter} ${card.order} ${card.id} ${card.filename}`);
+    const searchable = normalize(`${card.chapter} ${card.order} ${card.title} ${card.id} ${card.filename}`);
     return searchable.includes(search);
   });
 }

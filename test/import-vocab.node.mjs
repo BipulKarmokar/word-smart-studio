@@ -28,6 +28,9 @@ test('imports chapter PNG folders and writes sorted card data', async () => {
     ['A-1', 'A-2', 'A-10-acumen', 'A-10-aside', 'B-1'],
   );
   assert.equal(data[0].image, '/vocab/A/1.png');
+  assert.equal(data[2].title, 'Acumen');
+  assert.equal(data[3].title, 'Aside');
+  assert.equal(data[4].title, 'Baseline');
   assert.equal(await readFile(join(project, 'public/vocab/A/10-acumen.png'), 'utf8'), 'a10');
   assert.equal(await readFile(join(project, 'public/vocab/A/10-aside.png'), 'utf8'), 'a10b');
   assert.equal(await readFile(join(project, 'public/vocab/B/1.png'), 'utf8'), 'b1');

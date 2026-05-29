@@ -36,7 +36,7 @@ export function StudyCard({ card, cards, activeId, progress, status, onCardSelec
               const optionStatus = progress[cardOption.id]?.status ?? 'new';
               return (
                 <option key={cardOption.id} value={cardOption.id}>
-                  {cardOption.chapter} {cardOption.order} - {optionStatus}
+                  {cardOption.title} - {optionStatus}
                 </option>
               );
             })}
@@ -54,7 +54,7 @@ export function StudyCard({ card, cards, activeId, progress, status, onCardSelec
             <p>{card.id}</p>
           </div>
         ) : (
-          <img src={card.image} alt={`Word Smart ${card.chapter} ${card.order}`} onError={() => setFailedImage(card.id)} />
+          <img src={card.image} alt={`Word Smart ${card.title}`} onError={() => setFailedImage(card.id)} />
         )}
       </div>
     </section>

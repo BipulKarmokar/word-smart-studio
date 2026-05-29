@@ -8,10 +8,10 @@ import {
 } from '../src/lib/vocab';
 
 const cards: VocabCard[] = [
-  { id: 'B-10', chapter: 'B', order: 10, filename: '10.png', image: '/vocab/B/10.png' },
-  { id: 'A-2', chapter: 'A', order: 2, filename: '2.png', image: '/vocab/A/2.png' },
-  { id: 'A-1', chapter: 'A', order: 1, filename: '1.png', image: '/vocab/A/1.png' },
-  { id: 'B-1', chapter: 'B', order: 1, filename: '1.png', image: '/vocab/B/1.png' },
+  { id: 'B-10', chapter: 'B', order: 10, title: 'Benevolent', filename: '10.png', image: '/vocab/B/10.png' },
+  { id: 'A-2', chapter: 'A', order: 2, title: 'Abate', filename: '2.png', image: '/vocab/A/2.png' },
+  { id: 'A-1', chapter: 'A', order: 1, title: 'Aberration', filename: '1.png', image: '/vocab/A/1.png' },
+  { id: 'B-1', chapter: 'B', order: 1, title: 'Banal', filename: '1.png', image: '/vocab/B/1.png' },
 ];
 
 describe('vocab helpers', () => {
@@ -46,6 +46,9 @@ describe('vocab helpers', () => {
     ]);
     expect(filterCards(cards, progress, { chapter: 'all', status: 'all', search: 'b 10' }).map((card) => card.id)).toEqual([
       'B-10',
+    ]);
+    expect(filterCards(cards, progress, { chapter: 'all', status: 'all', search: 'abate' }).map((card) => card.id)).toEqual([
+      'A-2',
     ]);
   });
 
