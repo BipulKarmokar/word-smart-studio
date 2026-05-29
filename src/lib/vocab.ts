@@ -1,0 +1,101 @@
+import type { CardStatus, ProgressState, StatusFilter, VocabCard } from '../types';
+
+export type ChapterGroup = {
+  chapter: string;
+  cards: VocabCard[];
+};
+
+export type ChapterSummary = {
+  chapter: string;
+  total: number;
+  known: number;
+  learning: number;
+  difficult: number;
+  fresh: number;
+};
+
+type FilterOptions = {
+  chapter: string;
+  status: StatusFilter;
+  search: string;
+};
+
+const statusForCard = (card: VocabCard, progress: ProgressState): CardStatus =>
+  progress[card.id]?.status ?? 'new';
+
+const normalize = (value: string) => value.trim().toLowerCase();
+
+export function sortCards(cards: VocabCard[]): VocabCard[] {
+  return [...cards].sort((a, b) => {
+    const chapterCompare = a.chapter.localeCompare(b.chapter, undefined, {
+      numeric: true,
+      sensitivity: 'base',
+    });
+
+    if (chapterCompare !== 0) {
+      return chapterCompare;
+    }
+
+    return a.order - b.order;
+  });
+}
+
+export function groupCardsByChapter(cards: VocabCard[]): ChapterGroup[] {
+  const groups = new Map<string, VocabCard[]>();
+
+  for (const card of sortCards(cards)) {
+    groups.set(card.chapter, [...(groups.get(card.chapter) ?? []), card]);
+  }
+
+  return [...groups.entries()].map(([chapter, groupedCards]) => ({
+    chapter,
+    cards: groupedCards,
+  }));
+}
+
+export function filterCards(cards: VocabCard[], progress: ProgressState, options: FilterOptions): VocabCard[] {
+  const search = normalize(options.search);
+
+  return sortCards(cards).filter((card) => {
+    if (options.chapter !== 'all' && card.chapter !== options.chapter) {
+      return false;
+    }
+
+    if (options.status !== 'all' && statusForCard(card, progress) !== options.status) {
+      return false;
+    }
+
+    if (!search) {
+      return true;
+    }
+
+    const searchable = normalize(`${card.chapter} ${card.order} ${card.id} ${card.filename}`);
+    return searchable.includes(search);
+  });
+}
+
+export function getChapterSummaries(cards: VocabCard[], progress: ProgressState): ChapterSummary[] {
+  return groupCardsByChapter(cards).map((group) => {
+    const counts = {
+      known: 0,
+      learning: 0,
+      difficult: 0,
+      fresh: 0,
+    };
+
+    for (const card of group.cards) {
+      const status = statusForCard(card, progress);
+      if (status === 'new') {
+        counts.fresh += 1;
+      } else {
+        counts[status] += 1;
+      }
+    }
+
+    return {
+      chapter: group.chapter,
+      total: group.cards.length,
+      ...counts,
+    };
+  });
+}
