@@ -1,14 +1,18 @@
 import { ImageOff, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
-import type { CardStatus, VocabCard } from '../types';
+import type { CardStatus, ProgressState, VocabCard } from '../types';
 
 type StudyCardProps = {
   card?: VocabCard;
+  cards: VocabCard[];
+  activeId?: string;
+  progress: ProgressState;
   status: CardStatus;
+  onCardSelect: (cardId: string) => void;
   onResetProgress: () => void;
 };
 
-export function StudyCard({ card, status, onResetProgress }: StudyCardProps) {
+export function StudyCard({ card, cards, activeId, progress, status, onCardSelect, onResetProgress }: StudyCardProps) {
   const [failedImage, setFailedImage] = useState<string | null>(null);
 
   if (!card) {
@@ -27,6 +31,19 @@ export function StudyCard({ card, status, onResetProgress }: StudyCardProps) {
       <div className="card-meta">
         <span>{card.chapter}</span>
         <strong>{card.order}</strong>
+        <label className="mobile-card-picker">
+          <span>Card</span>
+          <select value={activeId ?? ''} onChange={(event) => onCardSelect(event.target.value)}>
+            {cards.map((cardOption) => {
+              const optionStatus = progress[cardOption.id]?.status ?? 'new';
+              return (
+                <option key={cardOption.id} value={cardOption.id}>
+                  {cardOption.chapter} {cardOption.order} - {optionStatus}
+                </option>
+              );
+            })}
+          </select>
+        </label>
         <span className={`status-badge ${status}`}>{status}</span>
         <button className="card-reset" type="button" onClick={onResetProgress} title="Reset progress">
           <RotateCcw size={16} aria-hidden="true" />

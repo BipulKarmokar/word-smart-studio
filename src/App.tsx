@@ -110,7 +110,15 @@ export default function App() {
       <section className="study-workspace">
         <div className="study-grid">
           <div className="study-main">
-            <StudyCard card={currentCard} status={currentStatus} onResetProgress={resetProgress} />
+            <StudyCard
+              card={currentCard}
+              cards={visibleCards}
+              activeId={currentCard?.id}
+              progress={progress}
+              status={currentStatus}
+              onCardSelect={setActiveCardId}
+              onResetProgress={resetProgress}
+            />
             <StudyControls
               disabled={!currentCard}
               currentStatus={currentStatus}

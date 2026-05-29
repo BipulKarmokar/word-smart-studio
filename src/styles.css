@@ -153,6 +153,12 @@ button:disabled {
   color: #1e2428;
 }
 
+.mobile-select-grid,
+.mobile-select-field,
+.mobile-card-picker {
+  display: none;
+}
+
 .filter-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -291,6 +297,10 @@ button:disabled {
   border-radius: 8px;
   background: #fffaf2;
   color: #394548;
+}
+
+.mobile-card-picker {
+  min-width: 0;
 }
 
 .status-badge.known {
@@ -645,9 +655,42 @@ button:disabled {
     min-height: 42px;
   }
 
+  .mobile-select-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .mobile-select-field {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .mobile-select-field span {
+    color: #667476;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .mobile-select-field select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 34px 0 11px;
+    border: 1px solid #d8d0c2;
+    border-radius: 8px;
+    background: #fffaf2;
+    color: #1e2428;
+    font: inherit;
+    font-weight: 700;
+  }
+
   .filter-grid {
-    margin-inline: -2px;
-    padding-inline: 2px;
+    display: none;
   }
 
   .filter-pill {
@@ -661,7 +704,7 @@ button:disabled {
   }
 
   .chapter-list {
-    min-height: 42px;
+    display: none;
   }
 
   .chapter-button {
@@ -768,18 +811,59 @@ button:disabled {
   }
 
   .card-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34px;
+    gap: 8px;
     min-height: 44px;
     padding: 0 10px;
   }
 
   .card-meta > span:first-child,
   .card-meta strong {
+    display: none;
     height: 30px;
     min-width: 30px;
   }
 
   .card-meta strong {
     min-width: 40px;
+  }
+
+  .mobile-card-picker {
+    display: grid;
+    min-width: 0;
+  }
+
+  .mobile-card-picker > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .mobile-card-picker select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 34px;
+    padding: 0 30px 0 10px;
+    border: 1px solid #d8d0c2;
+    border-radius: 8px;
+    background: #fffaf2;
+    color: #1e2428;
+    font: inherit;
+    font-weight: 800;
+  }
+
+  .status-badge {
+    display: none;
+  }
+
+  .card-reset {
+    width: 34px;
+    height: 34px;
   }
 
   .image-stage {
@@ -799,7 +883,7 @@ button:disabled {
   }
 
   .thumbnail-strip {
-    margin-inline: -2px;
+    display: none;
   }
 
   .thumb {
