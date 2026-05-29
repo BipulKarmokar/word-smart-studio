@@ -17,6 +17,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 button,
@@ -114,6 +115,7 @@ button:disabled {
   flex-direction: column;
   gap: 18px;
   align-self: start;
+  min-width: 0;
   height: calc(100vh - 40px);
   min-height: 620px;
   padding: 20px;
@@ -267,6 +269,7 @@ button:disabled {
 .study-card {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
   min-height: 420px;
   overflow: hidden;
 }
@@ -328,6 +331,7 @@ button:disabled {
   place-items: center;
   min-width: 0;
   min-height: 0;
+  overflow: hidden;
   padding: 18px;
   background: #fffdf9;
 }
@@ -353,6 +357,7 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+  min-width: 0;
   min-height: 76px;
   padding: 12px;
 }
@@ -419,6 +424,7 @@ button:disabled {
   flex-direction: column;
   gap: 18px;
   align-self: start;
+  min-width: 0;
   padding: 18px;
 }
 
@@ -508,48 +514,182 @@ button:disabled {
   background: #fff0ea;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1180px) {
   .app-shell {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .sidebar {
     position: static;
+    display: grid;
+    grid-template-columns: minmax(150px, 0.8fr) minmax(220px, 1.2fr);
+    gap: 14px;
     height: auto;
     min-height: 0;
+    padding: 16px;
+  }
+
+  .brand-block {
+    align-self: center;
+  }
+
+  .brand-block h1 {
+    font-size: 1.8rem;
+  }
+
+  .search-box {
+    align-self: center;
   }
 
   .filter-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+  }
+
+  .filter-pill {
+    flex: 0 0 auto;
+    min-width: 138px;
+    width: auto;
+  }
+
+  .chapter-list,
+  .thumbnail-strip {
+    scrollbar-width: thin;
   }
 
   .chapter-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
-    max-height: none;
-    overflow: visible;
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 8px;
+    max-width: 100%;
+    min-height: 48px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 0 2px;
+  }
+
+  .chapter-button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 76px;
+    grid-template-columns: auto auto;
+    justify-content: center;
   }
 
   .study-grid {
     grid-template-columns: 1fr;
   }
 
+  .study-workspace {
+    min-height: auto;
+    padding: 16px;
+  }
+
+  .study-main {
+    grid-template-rows: minmax(360px, auto) auto;
+  }
+
+  .image-stage img {
+    max-height: min(58vh, 620px);
+  }
+
   .progress-panel {
     display: grid;
-    grid-template-columns: 140px 1fr;
+    grid-template-columns: 120px minmax(180px, 0.7fr) minmax(0, 1fr);
     align-items: center;
+  }
+
+  .hero-number {
+    font-size: 3rem;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .thumbnail-strip {
+    display: flex;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 2px 8px;
+  }
+
+  .thumb {
+    flex: 0 0 62px;
   }
 }
 
 @media (max-width: 640px) {
   .app-shell,
   .empty-shell {
-    padding: 12px;
+    gap: 10px;
+    padding: 10px;
   }
 
   .study-workspace,
   .sidebar {
-    padding: 14px;
+    padding: 12px;
+    box-shadow: 0 10px 28px rgba(55, 45, 31, 0.07);
+  }
+
+  .sidebar {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .brand-block {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-block .eyebrow {
+    margin: 0;
+    font-size: 0.72rem;
+  }
+
+  .brand-block h1 {
+    font-size: 1.35rem;
+  }
+
+  .search-box {
+    min-height: 42px;
+  }
+
+  .filter-grid {
+    margin-inline: -2px;
+    padding-inline: 2px;
+  }
+
+  .filter-pill {
+    min-width: 112px;
+    min-height: 40px;
+    gap: 7px;
+  }
+
+  .filter-pill span {
+    font-size: 0.9rem;
+  }
+
+  .chapter-list {
+    min-height: 42px;
+  }
+
+  .chapter-button {
+    min-width: 58px;
+    min-height: 40px;
+    padding: 0 10px;
+  }
+
+  .chapter-button:first-child {
+    min-width: 118px;
   }
 
   .topbar,
@@ -558,26 +698,169 @@ button:disabled {
     flex-direction: column;
   }
 
+  .topbar {
+    gap: 8px;
+  }
+
+  .topbar h2 {
+    font-size: 1.75rem;
+  }
+
+  .topbar-actions {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+  }
+
+  .topbar-actions button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .study-workspace {
+    position: relative;
+    gap: 12px;
+  }
+
+  .study-grid,
+  .study-main {
+    gap: 10px;
+  }
+
+  .study-main {
+    grid-template-rows: auto auto;
+  }
+
   .nav-controls,
   .status-controls {
     justify-content: space-between;
   }
 
+  .nav-controls {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px 44px;
+  }
+
+  .nav-controls button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav-controls span {
+    min-width: 0;
+    align-self: center;
+  }
+
   .status-controls {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
   }
 
   .status-button {
+    min-height: 44px;
+    gap: 6px;
     justify-content: center;
+    min-width: 0;
+    padding: 0 8px;
     width: 100%;
+  }
+
+  .status-button span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.86rem;
   }
 
   .progress-panel {
     grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .hero-number {
+    font-size: 2.6rem;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .metric-grid div {
+    padding: 8px 6px;
+    text-align: center;
+  }
+
+  .metric-grid span {
+    font-size: 0.68rem;
+  }
+
+  .metric-grid strong {
+    font-size: 1.05rem;
   }
 
   .study-card {
-    min-height: 360px;
+    min-height: 0;
+  }
+
+  .card-meta {
+    min-height: 44px;
+    padding: 0 10px;
+  }
+
+  .card-meta > span:first-child,
+  .card-meta strong {
+    height: 30px;
+    min-width: 30px;
+  }
+
+  .card-meta strong {
+    min-width: 40px;
+  }
+
+  .image-stage {
+    min-height: 300px;
+    padding: 10px;
+  }
+
+  .image-stage img {
+    max-height: 48vh;
+    width: min(100%, 72vw);
+    max-width: 320px;
+  }
+
+  .study-controls {
+    min-height: 0;
+    padding: 10px;
+  }
+
+  .thumbnail-strip {
+    margin-inline: -2px;
+  }
+
+  .thumb {
+    flex-basis: 54px;
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 460px) {
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .status-button svg {
+    display: none;
+  }
+
+  .image-stage {
+    min-height: 260px;
+  }
+
+  .image-stage img {
+    max-height: 44vh;
   }
 }
