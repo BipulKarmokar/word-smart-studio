@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #f6f3ed;
+  color: #1e2428;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.empty-state {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+  margin: 12vh auto 0;
+}
+
+.empty-state h1 {
+  max-width: 680px;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.empty-state p {
+  max-width: 640px;
+  margin: 0;
+  color: #4f5d62;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.empty-state code {
+  display: block;
+  width: min(100%, 760px);
+  overflow-x: auto;
+  padding: 14px 16px;
+  border: 1px solid #d7d0c3;
+  border-radius: 8px;
+  background: #fffaf1;
+  color: #263238;
+}
+
+.eyebrow {
+  color: #8a4d1f !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: #6f7d81 !important;
+}
