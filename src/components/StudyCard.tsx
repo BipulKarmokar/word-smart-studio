@@ -1,5 +1,5 @@
 import { ImageOff, RotateCcw } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CardStatus, ProgressState, VocabCard } from '../types';
 
 type StudyCardProps = {
@@ -15,10 +15,52 @@ type StudyCardProps = {
 export function StudyCard({ card, cards, activeId, progress, status, onCardSelect, onResetProgress }: StudyCardProps) {
   const [failedImage, setFailedImage] = useState<string | null>(null);
   const [isRevealed, setIsRevealed] = useState(false);
+  const [frontWordSize, setFrontWordSize] = useState(72);
+  const wordCoverRef = useRef<HTMLButtonElement>(null);
+  const wordTextRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     setIsRevealed(false);
   }, [card?.id]);
+
+  useLayoutEffect(() => {
+    const cover = wordCoverRef.current;
+    const word = wordTextRef.current;
+
+    if (!cover || !word || !card) {
+      return;
+    }
+
+    const fitWord = () => {
+      const availableWidth = cover.clientWidth * (window.innerWidth <= 640 ? 0.78 : 0.88);
+      let low = 18;
+      let high = Math.min(78, availableWidth / Math.max(card.title.length * 0.38, 1));
+
+      while (high - low > 0.5) {
+        const mid = (low + high) / 2;
+        word.style.fontSize = `${mid}px`;
+
+        if (word.scrollWidth <= availableWidth) {
+          low = mid;
+        } else {
+          high = mid;
+        }
+      }
+
+      setFrontWordSize(Math.floor(low));
+    };
+
+    fitWord();
+
+    const resizeObserver = new ResizeObserver(fitWord);
+    resizeObserver.observe(cover);
+    window.addEventListener('resize', fitWord);
+
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener('resize', fitWord);
+    };
+  }, [card]);
 
   if (!card) {
     return (
@@ -30,7 +72,6 @@ export function StudyCard({ card, cards, activeId, progress, status, onCardSelec
   }
 
   const hasFailed = failedImage === card.id;
-  const frontWordSize = `${Math.min(5.6, Math.max(2.1, 42 / card.title.length))}rem`;
 
   return (
     <section className="study-card">
@@ -63,12 +104,15 @@ export function StudyCard({ card, cards, activeId, progress, status, onCardSelec
           <div className={isRevealed ? 'flashcard-flip revealed' : 'flashcard-flip'}>
             <div className="flashcard-inner">
               <button
+                ref={wordCoverRef}
                 className="flashcard-face word-cover"
                 type="button"
                 onClick={() => setIsRevealed(true)}
                 aria-label={`Reveal answer for ${card.title}`}
               >
-                <span style={{ fontSize: frontWordSize }}>{card.title}</span>
+                <span ref={wordTextRef} style={{ '--front-word-size': `${frontWordSize}px` } as CSSProperties}>
+                  {card.title}
+                </span>
               </button>
               <div className="flashcard-face answer-cover" aria-hidden={!isRevealed}>
                 <img src={card.image} alt={`Word Smart ${card.title}`} onError={() => setFailedImage(card.id)} />

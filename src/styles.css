@@ -451,11 +451,12 @@ button:disabled {
 }
 
 .word-cover span {
-  max-width: 94%;
+  max-width: 88%;
   overflow: hidden;
   text-overflow: clip;
   white-space: nowrap;
-  font-weight: 900;
+  font-size: var(--front-word-size);
+  font-weight: 800;
   line-height: 0.95;
   text-align: center;
 }
@@ -970,6 +971,12 @@ button:disabled {
 
   .flashcard-flip {
     min-height: 260px;
+  }
+
+  .word-cover span {
+    max-width: 84%;
+    font-size: min(var(--front-word-size), 3.1rem);
+    font-weight: 750;
   }
 
   .study-controls {
