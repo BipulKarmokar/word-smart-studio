@@ -18,6 +18,7 @@ type FilterOptions = {
   chapter: string;
   status: StatusFilter;
   search: string;
+  isSorted?: boolean;
 };
 
 const statusForCard = (card: VocabCard, progress: ProgressState): CardStatus =>
@@ -45,11 +46,18 @@ export function sortCards(cards: VocabCard[]): VocabCard[] {
   });
 }
 
-export function groupCardsByChapter(cards: VocabCard[]): ChapterGroup[] {
+export function groupCardsByChapter(cards: VocabCard[], isSorted = false): ChapterGroup[] {
   const groups = new Map<string, VocabCard[]>();
+  const orderedCards = isSorted ? cards : sortCards(cards);
 
-  for (const card of sortCards(cards)) {
-    groups.set(card.chapter, [...(groups.get(card.chapter) ?? []), card]);
+  for (const card of orderedCards) {
+    const group = groups.get(card.chapter);
+
+    if (group) {
+      group.push(card);
+    } else {
+      groups.set(card.chapter, [card]);
+    }
   }
 
   return [...groups.entries()].map(([chapter, groupedCards]) => ({
@@ -60,8 +68,9 @@ export function groupCardsByChapter(cards: VocabCard[]): ChapterGroup[] {
 
 export function filterCards(cards: VocabCard[], progress: ProgressState, options: FilterOptions): VocabCard[] {
   const search = normalizeSearch(options.search);
+  const orderedCards = options.isSorted ? cards : sortCards(cards);
 
-  const filteredCards = sortCards(cards).filter((card) => {
+  const filteredCards = orderedCards.filter((card) => {
     if (options.chapter !== 'all' && card.chapter !== options.chapter) {
       return false;
     }
@@ -92,8 +101,8 @@ export function filterCards(cards: VocabCard[], progress: ProgressState, options
   });
 }
 
-export function getChapterSummaries(cards: VocabCard[], progress: ProgressState): ChapterSummary[] {
-  return groupCardsByChapter(cards).map((group) => {
+export function getChapterSummaries(cards: VocabCard[], progress: ProgressState, isSorted = false): ChapterSummary[] {
+  return groupCardsByChapter(cards, isSorted).map((group) => {
     const counts = {
       known: 0,
       learning: 0,

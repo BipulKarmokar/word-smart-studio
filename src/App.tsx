@@ -10,6 +10,7 @@ import { filterCards, getChapterSummaries, sortCards } from './lib/vocab';
 import type { CardStatus, ProgressState, StatusFilter, VocabCard } from './types';
 
 const cards = vocabData as VocabCard[];
+const prefetchedCardImages = new Set<string>();
 
 export default function App() {
   const allCards = useMemo(() => sortCards(cards), []);
@@ -31,11 +32,11 @@ export default function App() {
   );
 
   const visibleCards = useMemo(
-    () => filterCards(allCards, progress, { chapter: selectedChapter, status: statusFilter, search }),
+    () => filterCards(allCards, progress, { chapter: selectedChapter, status: statusFilter, search, isSorted: true }),
     [allCards, progress, search, selectedChapter, statusFilter],
   );
   const wordTitles = useMemo(() => [...new Set(allCards.map((card) => card.title))].sort(), [allCards]);
-  const chapters = useMemo(() => getChapterSummaries(allCards, progress), [allCards, progress]);
+  const chapters = useMemo(() => getChapterSummaries(allCards, progress, true), [allCards, progress]);
   const summary = useMemo(() => createProgressSummary(allCards.length, progress), [allCards.length, progress]);
   const currentIndex = Math.max(
     0,
@@ -58,6 +59,38 @@ export default function App() {
   useEffect(() => {
     writeStudyViewState({ selectedChapter, statusFilter, activeCardId });
   }, [activeCardId, selectedChapter, statusFilter]);
+
+  useEffect(() => {
+    if (!visibleCards.length || currentIndex < 0) {
+      return;
+    }
+
+    const preloadNearbyCards = () => {
+      const nearbyCards = [
+        visibleCards[currentIndex - 1],
+        visibleCards[currentIndex + 1],
+      ].filter(Boolean);
+
+      for (const nearbyCard of nearbyCards) {
+        if (prefetchedCardImages.has(nearbyCard.image)) {
+          continue;
+        }
+
+        prefetchedCardImages.add(nearbyCard.image);
+        const image = new Image();
+        image.decoding = 'async';
+        image.src = nearbyCard.image;
+      }
+    };
+
+    if ('requestIdleCallback' in window) {
+      const idleId = window.requestIdleCallback(preloadNearbyCards, { timeout: 800 });
+      return () => window.cancelIdleCallback(idleId);
+    }
+
+    const timeoutId = globalThis.setTimeout(preloadNearbyCards, 120);
+    return () => globalThis.clearTimeout(timeoutId);
+  }, [currentIndex, visibleCards]);
 
   const persistProgress = (nextProgress: ProgressState) => {
     setProgress(nextProgress);

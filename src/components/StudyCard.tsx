@@ -115,7 +115,15 @@ export function StudyCard({ card, cards, activeId, progress, status, onCardSelec
                 </span>
               </button>
               <div className="flashcard-face answer-cover" aria-hidden={!isRevealed}>
-                <img src={card.image} alt={`Word Smart ${card.title}`} onError={() => setFailedImage(card.id)} />
+                <img
+                  src={card.image}
+                  alt={`Word Smart ${card.title}`}
+                  width="966"
+                  height="1200"
+                  decoding="async"
+                  loading="eager"
+                  onError={() => setFailedImage(card.id)}
+                />
               </div>
             </div>
           </div>
