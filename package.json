@@ -10,6 +10,7 @@
     "test": "vitest",
     "test:importer": "node --test test/import-vocab.node.mjs",
     "import:vocab": "node scripts/import-vocab.mjs",
+    "optimize:vocab": "node scripts/optimize-vocab-images.mjs",
     "download:drive": "node scripts/download-drive.mjs"
   },
   "dependencies": {

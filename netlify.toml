@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[headers]]
+  for = "/vocab/*"
+
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
