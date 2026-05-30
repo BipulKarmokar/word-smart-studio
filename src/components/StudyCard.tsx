@@ -30,6 +30,7 @@ export function StudyCard({ card, cards, activeId, progress, status, onCardSelec
   }
 
   const hasFailed = failedImage === card.id;
+  const frontWordSize = `${Math.min(5.6, Math.max(2.1, 42 / card.title.length))}rem`;
 
   return (
     <section className="study-card">
@@ -58,17 +59,22 @@ export function StudyCard({ card, cards, activeId, progress, status, onCardSelec
             <ImageOff size={40} aria-hidden="true" />
             <p>{card.id}</p>
           </div>
-        ) : !isRevealed ? (
-          <button
-            className="word-cover"
-            type="button"
-            onClick={() => setIsRevealed(true)}
-            aria-label={`Reveal answer for ${card.title}`}
-          >
-            <span>{card.title}</span>
-          </button>
         ) : (
-          <img src={card.image} alt={`Word Smart ${card.title}`} onError={() => setFailedImage(card.id)} />
+          <div className={isRevealed ? 'flashcard-flip revealed' : 'flashcard-flip'}>
+            <div className="flashcard-inner">
+              <button
+                className="flashcard-face word-cover"
+                type="button"
+                onClick={() => setIsRevealed(true)}
+                aria-label={`Reveal answer for ${card.title}`}
+              >
+                <span style={{ fontSize: frontWordSize }}>{card.title}</span>
+              </button>
+              <div className="flashcard-face answer-cover" aria-hidden={!isRevealed}>
+                <img src={card.image} alt={`Word Smart ${card.title}`} onError={() => setFailedImage(card.id)} />
+              </div>
+            </div>
+          </div>
         )}
       </div>
     </section>
