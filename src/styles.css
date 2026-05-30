@@ -451,7 +451,7 @@ button:disabled {
 }
 
 .word-cover span {
-  max-width: 88%;
+  max-width: 90%;
   overflow: hidden;
   text-overflow: clip;
   white-space: nowrap;
@@ -974,7 +974,7 @@ button:disabled {
   }
 
   .word-cover span {
-    max-width: 84%;
+    max-width: 90%;
     font-size: min(var(--front-word-size), 3.1rem);
     font-weight: 750;
   }
