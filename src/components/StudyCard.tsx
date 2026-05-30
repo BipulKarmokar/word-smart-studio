@@ -1,5 +1,5 @@
 import { ImageOff, RotateCcw } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { CardStatus, ProgressState, VocabCard } from '../types';
 
 type StudyCardProps = {
@@ -14,6 +14,11 @@ type StudyCardProps = {
 
 export function StudyCard({ card, cards, activeId, progress, status, onCardSelect, onResetProgress }: StudyCardProps) {
   const [failedImage, setFailedImage] = useState<string | null>(null);
+  const [isRevealed, setIsRevealed] = useState(false);
+
+  useEffect(() => {
+    setIsRevealed(false);
+  }, [card?.id]);
 
   if (!card) {
     return (
@@ -53,6 +58,15 @@ export function StudyCard({ card, cards, activeId, progress, status, onCardSelec
             <ImageOff size={40} aria-hidden="true" />
             <p>{card.id}</p>
           </div>
+        ) : !isRevealed ? (
+          <button
+            className="word-cover"
+            type="button"
+            onClick={() => setIsRevealed(true)}
+            aria-label={`Reveal answer for ${card.title}`}
+          >
+            <span>{card.title}</span>
+          </button>
         ) : (
           <img src={card.image} alt={`Word Smart ${card.title}`} onError={() => setFailedImage(card.id)} />
         )}

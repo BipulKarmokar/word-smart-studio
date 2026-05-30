@@ -408,6 +408,30 @@ button:disabled {
   box-shadow: 0 12px 30px rgba(36, 31, 23, 0.12);
 }
 
+.word-cover {
+  display: grid;
+  place-items: center;
+  width: min(100%, 520px);
+  min-height: min(52vh, 460px);
+  border: 1px solid #d8d0c2;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(192, 232, 228, 0.62), transparent 30%),
+    radial-gradient(circle at 86% 22%, rgba(230, 197, 117, 0.35), transparent 28%),
+    #fffaf2;
+  color: #1e2428;
+  box-shadow: 0 12px 30px rgba(36, 31, 23, 0.1);
+}
+
+.word-cover span {
+  max-width: 90%;
+  overflow-wrap: anywhere;
+  font-size: clamp(2.4rem, 7vw, 5.6rem);
+  font-weight: 900;
+  line-height: 0.95;
+  text-align: center;
+}
+
 .empty-card,
 .image-fallback {
   place-items: center;
@@ -904,6 +928,10 @@ button:disabled {
     max-height: 48vh;
     width: min(100%, 72vw);
     max-width: 320px;
+  }
+
+  .word-cover {
+    min-height: 260px;
   }
 
   .study-controls {
